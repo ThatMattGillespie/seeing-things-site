@@ -168,15 +168,34 @@ a { color: inherit; }
 @keyframes mq { to { transform: translateX(-50%); } }
 
 /* 6 · also on the night: the uniform (small, at the end) */
-.uni { padding-top: 136px; padding-bottom: 40px; display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+.uni { padding-top: 136px; padding-bottom: 136px; display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
 .uni .coat { position: relative; height: 520px; display: grid; place-items: center; }
-.uni .coat img { height: 100%; width: auto; filter: drop-shadow(0 22px 26px rgba(5,39,43,.22)); transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
+.uni .coat img { height: 520px; width: auto; filter: drop-shadow(0 22px 26px rgba(5,39,43,.22)); transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
 .uni .coat:hover img { transform: rotate(-3deg) scale(1.03); }
 .uni h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: .98; letter-spacing: -.04em; max-width: 14ch; margin-top: 18px; }
 .uni p { font-size: 21px; max-width: 40ch; margin-top: 22px; }
 .artists { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .artists li { list-style: none; font: 500 15px "Funnel Sans", sans-serif; padding: 8px 14px; border-radius: 40px; box-shadow: inset 0 0 0 1px rgba(5,39,43,.3); }
 .artists li.tbc { color: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(5,39,43,.16); }
+
+/* 6b · the artists, one work each, on teal */
+.painters { padding-top: 136px; padding-bottom: 136px; }
+.painters-head { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: end; }
+.painters-head h2 { font-size: clamp(56px, 7vw, 112px); line-height: .9; letter-spacing: -.05em; margin-top: 14px; max-width: 9ch; }
+.painters-head p { font-size: 19px; color: rgba(254,254,254,.84); max-width: 40ch; }
+.painters-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; margin-top: 72px; }
+.painter { margin: 0; }
+.painter .im { aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: #0B3439; }
+.painter .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.painter:hover .im img { transform: scale(1.03); }
+.painter .im.coat { position: relative; }
+.painter .im.coat img { position: absolute; inset: 9% 0; width: 100%; height: 82%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); }
+.painter .im.coat:hover img, .painter:hover .im.coat img { transform: rotate(-3deg) scale(1.03); }
+.painter h3 { font: 400 clamp(26px, 2.2vw, 34px)/1.05 "Funnel Display", sans-serif; letter-spacing: -.03em; margin-top: 20px; }
+.painter .role { margin-top: 8px; }
+.painter p.bio { font-size: 16px; line-height: 1.5; color: rgba(254,254,254,.84); margin-top: 12px; max-width: 34ch; }
+.painter .cap { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(254,254,254,.18); }
+.painter .cap i { font-style: italic; color: var(--white); }
 
 /* 7 · close */
 .close { padding-top: 168px; padding-bottom: 136px; }
@@ -237,14 +256,16 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   .hd nav a.t { display: none; }
   .hero .acts { flex-wrap: wrap; gap: 14px 24px; } .free { order: 3; flex-basis: 100%; }
   .ch-head { grid-template-columns: 1fr; } .ch-head .k, .first { grid-column: 1; }
-  .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates, .venue-head, .venue-grid, .patron { grid-template-columns: 1fr; gap: 32px; }
+  .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates, .venue-head, .venue-grid, .patron, .painters-head { grid-template-columns: 1fr; gap: 32px; }
+  .painters { padding-top: 88px; padding-bottom: 88px; } .painters-grid { grid-template-columns: 1fr 1fr; gap: 40px 20px; margin-top: 48px; }
   .venue-grid .v1 { grid-row: auto; } .venue-grid .v1 .im { aspect-ratio: 4 / 3; } .patron { padding: 28px 24px; } .venue { padding-top: 88px; padding-bottom: 88px; }
   .ch { padding-top: 104px; } .plates { margin-top: 64px; }
-  .uni .coat { height: 360px; }
+  .uni .coat { height: 360px; } .uni .coat img { height: 360px; } .uni { padding-bottom: 88px; }
   .facts { grid-template-columns: 1fr 1fr; }
   .walkers img { height: 100px; } .walkers { height: 110px; }
   .marks .im { aspect-ratio: auto; padding: 32px 24px; }
 }
+@media (max-width: 560px) { .painters-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   .band-row { animation: none; flex-wrap: wrap; width: auto; padding: 0 var(--gut); } .band-row > :nth-child(n+9) { display: none; }
   .rv { opacity: 1; translate: none; transition: none; }
@@ -256,7 +277,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd">
   <a href="https://sensoriaresearch.org" aria-label="Sensoria Research"><img class="logo" src="media/sensoria-logo.png" alt="Sensoria"></a>
-  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="t" href="#venue">The venue</a><a class="btn" href="#rsvp" data-checkout>RSVP</a></nav>
+  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="t" href="#venue">The venue</a><a class="t" href="#artists">The artists</a><a class="btn" href="#rsvp" data-checkout>RSVP</a></nav>
 </header>
 
 <main id="main">
@@ -392,8 +413,47 @@ html.flat .open { --e: 1 !important; height: 70vw; }
       <p class="k">Also on the night</p>
       <h2 class="d">Frontier phenomenology needs a uniform</h2>
       <p>Artists begin painting a white lab coat live: the first public look at Labcoat #8.</p>
-      <p class="k" style="margin-top:28px">Painting live</p>
-      <ul class="artists" style="margin-top:12px"><li>Alex Grey</li><li>Allyson Grey</li><li>Luke Schroeder</li><li>Thumpah Lee</li></ul>
+      <p style="margin-top:28px"><a class="lnk" href="#artists">Meet the artists ↓</a></p>
+    </div>
+  </section>
+
+  <!-- 6b · The artists (artworks shown with the artists' permission) -->
+  <section class="painters dark" id="artists">
+    <div class="wrap">
+      <div class="painters-head">
+        <div class="rv"><p class="k">Painting live · Labcoat #8</p><h2 class="d fr">The artists</h2></div>
+        <p class="rv">Four painters start on one white coat when doors open at 6 pm and keep going through the night. Here is a taste of what each brings to it.</p>
+      </div>
+      <div class="painters-grid">
+        <figure class="painter rv">
+          <div class="im"><img src="media/alex-grey-psychedelic-healing.jpg" alt="Psychedelic Healing by Alex Grey: two hands drawn with veins and nerves reach toward a point of white light at the centre of a spiral of blue spheres" loading="lazy"></div>
+          <h3>Alex Grey</h3>
+          <p class="k role">Painting and speaking</p>
+          <p class="bio">Best known for the Sacred Mirrors, life-size paintings that show the body, its nerves and its energy at once. He co-founded CoSM, the Chapel of Sacred Mirrors, in New York's Hudson Valley.</p>
+          <figcaption class="cap"><i>Psychedelic Healing</i>, 2021. © Alex Grey</figcaption>
+        </figure>
+        <figure class="painter rv">
+          <div class="im"><img src="media/allyson-grey-secret-writing.jpg" alt="Pearlescent Secret Writing in Spectral Rain by Allyson Grey: rows of invented white letters over diagonal bands of rainbow colour" loading="lazy"></div>
+          <h3>Allyson Grey</h3>
+          <p class="k role">Painting</p>
+          <p class="bio">Paints with a system of her own: chaos, order and "secret writing", an invented alphabet laid over a grid of spectral colour. Co-founder of CoSM with Alex Grey.</p>
+          <figcaption class="cap"><i>Pearlescent Secret Writing in Spectral Rain</i>, 2024. © Allyson Grey</figcaption>
+        </figure>
+        <figure class="painter rv">
+          <div class="im"><img src="media/schroeder-portrait.jpg" alt="A painting by Luke Schroeder: a face built from flowing bands of orange, teal, yellow and red" loading="lazy"></div>
+          <h3>Luke Schroeder</h3>
+          <p class="k role">Painting</p>
+          <p class="bio">Started painting in 2014 after a degree in philosophy. He calls his style psychedelic cubism or metaphysical expressionism, and paints live at music festivals.</p>
+          <figcaption class="cap">Painting on canvas. © Luke Schroeder</figcaption>
+        </figure>
+        <figure class="painter rv">
+          <div class="im coat"><img src="media/labcoat-tiny.png" alt="A white lab coat with tiny scientist figurines on its shoulder and pocket" loading="lazy"></div>
+          <h3>Thumpah Lee</h3>
+          <p class="k role">Lead artist, Labcoat #8</p>
+          <p class="bio">Leads the painting of Labcoat #8, the coat the other artists join on the night.</p>
+          <figcaption class="cap">Labcoat #8 starts as a plain white coat.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -422,7 +482,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <img class="logo" src="media/sensoria-logo.png" alt="Sensoria">
   <span>Seeing Things is hosted by Sensoria Research. An evening of talks, art and music. No substances are provided or used at this event.</span>
   <a href="https://sensoriaresearch.org">sensoriaresearch.org</a>
-  <span class="credits">Boophone photographs: Hans Hillewaert, JMK and SAplants, CC BY-SA, via Wikimedia Commons. Venue photographs: AIRE Miami. Figurine and mushroom images are illustrations.</span>
+  <span class="credits">Boophone photographs: Hans Hillewaert, JMK and SAplants, CC BY-SA, via Wikimedia Commons. Venue photographs: AIRE Miami. Artworks © Alex Grey, Allyson Grey and Luke Schroeder, shown with permission. Figurine and mushroom images are illustrations.</span>
   <ol class="sources">
     <li id="src-1">Arora, D. (2008). Xiao Ren Ren: the "little people" of Yunnan. <i>Economic Botany</i> 62(3): 540–544.</li>
     <li id="src-2">Domnauer, C. &amp; Dentinger, B. (2026). Phylogenomic systematics of <i>Lanmaoa</i> (Boletaceae) reveals cryptic biodiversity, resolves global evolutionary relationships, and suggests a novel psychoactive lineage. <i>Mycologia</i>. <a href="https://attheu.utah.edu/facultystaff/scientists-identify-mushroom-behind-tiny-people-hallucinations/">University of Utah summary</a></li>
