@@ -296,7 +296,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd">
   <a href="https://sensoriaresearch.org" aria-label="Sensoria Research"><img class="logo" src="media/sensoria-logo.png" alt="Sensoria"></a>
-  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="t" href="#venue">The venue</a><a class="t" href="#artists">The artists</a><a class="btn" href="#rsvp" data-checkout>RSVP</a></nav>
+  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="t" href="#venue">The venue</a><a class="t" href="#artists">The artists</a><a class="btn" href="#rsvp">RSVP</a></nav>
 </header>
 
 <main id="main">
@@ -308,7 +308,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
         <h1 class="d fr"><span>Seeing</span><span>Things</span></h1>
         <p class="lede">An evening exploring two novel psychedelics that science has yet to map.</p>
         <dl class="when"><div><dt class="k">When</dt><dd>Sun, Dec 6 · 6 pm</dd></div><div><dt class="k">Where</dt><dd>AIRE Miami</dd></div><div><dt class="k">Featuring</dt><dd><a href="#artists" class="feat">Alex Grey</a></dd></div></dl>
-        <div class="acts"><a class="btn" href="#rsvp" data-checkout>RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members · membership $1,000</span><a class="lnk" href="#evening">The evening</a></div>
+        <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members · <a href="https://sensoriaresearch.org/membership" data-checkout data-member>membership</a> from $100/month</span><a class="lnk" href="#evening">The evening</a></div>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="plane" style="--z:.1;--f:.2"><figure class="print" style="right:4%;top:4%;width:34%"><img src="media/boophone-flower-photo.jpg" alt=""></figure></div>
@@ -480,19 +480,19 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <section class="close wrap" id="rsvp">
     <h2 class="d fr rv">Come see for yourself.</h2>
     <div class="close-grid">
-      <p class="rv">Free for Sensoria members. Not a member yet? Membership is $1,000 and includes your place on the night. Space is limited to about 100 guests. Lab coats welcome.</p>
-      <div class="acts rv"><a class="btn" href="#rsvp" data-checkout>Members RSVP <span class="ar">→</span></a><a class="lnk" href="#rsvp" data-checkout data-member>Become a member · $1,000</a></div>
+      <p class="rv">Sensoria members get in free. Not a member yet? Membership starts at $100 a month and includes your place on the night. Space is limited to about 100 guests. Lab coats welcome.</p>
+      <div class="acts rv"><a class="btn" href="https://sensoriaresearch.org/membership" data-checkout data-member>Become a member <span class="ar">→</span></a><a class="lnk" href="#patron">Patron ticket · $1,000</a></div>
     </div>
-    <div class="patron rv">
-      <div><p class="k">For members · +$1,000 · from 4 pm</p><h3 class="d">Patron Psychedelic Art and Science Salon</h3></div>
-      <p>Arrive two hours early for an intimate salon with leading psychedelic artists, Cody Gibbons and Leo Christov-Moore, before doors open. Open to Sensoria members for $1,000 on top of membership.</p>
-      <a class="btn" href="#rsvp" data-checkout data-patron>Join the salon <span class="ar">→</span></a>
+    <div class="patron rv" id="patron">
+      <div><p class="k">Patron ticket · $1,000 · from 4 pm</p><h3 class="d">Patron Psychedelic Art and Science Salon</h3></div>
+      <p>Arrive two hours early for an intimate salon with leading psychedelic artists, Cody Gibbons and Leo Christov-Moore, before doors open. For Sensoria members, $1,000 on top of membership. It's the only ticket we sell. Everyone else gets in with membership.</p>
+      <a class="btn" href="#rsvp" data-checkout data-patron>Get the patron ticket <span class="ar">→</span></a>
     </div>
     <dl class="facts rv">
       <div><dt class="k">When</dt><dd>Sunday, December 6</dd></div>
       <div><dt class="k">Doors</dt><dd>6 pm until late · patrons from 4 pm</dd></div>
       <div><dt class="k">Where</dt><dd>AIRE Miami, 111 NE 20th St</dd></div>
-      <div><dt class="k">Entry</dt><dd>Free for members · membership $1,000</dd></div>
+      <div><dt class="k">Entry</dt><dd>Free for members · membership from $100/month</dd></div>
     </dl>
   </section>
 </main>
@@ -513,11 +513,12 @@ html.flat .open { --e: 1 !important; height: 70vw; }
 </footer>
 
 <script>
-  /* The GHL checkout (Jeremy): members RSVP free, membership is $1,000, the salon is $1,000 more for members.
-     Paste the checkout URL(s) below; empty ones fall back to CHECKOUT_URL. Until then the buttons scroll to the RSVP section. */
-  const CHECKOUT_URL = "https://s.sensoriaresearch.org/art-week";    // members' free RSVP (and the fallback for the other two)
-  const MEMBERSHIP_URL = "https://s.sensoriaresearch.org/art-week";  // becoming a member, $1,000
-  const PATRON_URL = "https://s.sensoriaresearch.org/art-week";      // the salon, +$1,000 for members
+  /* Entry (Cody, 2026-11-28): free for Sensoria members; membership from $100/month (an annual $1,000 option is coming to the
+     membership checkout). The patron ticket ($1,000, members) is the only ticket sold, through the GHL checkout.
+     Empty ones fall back to CHECKOUT_URL. */
+  const CHECKOUT_URL = "https://s.sensoriaresearch.org/art-week";    // the GHL checkout (patron ticket), and the fallback
+  const MEMBERSHIP_URL = "https://sensoriaresearch.org/membership";  // the membership page, from $100/month
+  const PATRON_URL = "https://s.sensoriaresearch.org/art-week";      // the patron ticket, $1,000 for members
   document.querySelectorAll("[data-checkout]").forEach(a => {
     const url = (a.hasAttribute("data-patron") && PATRON_URL) || (a.hasAttribute("data-member") && MEMBERSHIP_URL) || CHECKOUT_URL;
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
