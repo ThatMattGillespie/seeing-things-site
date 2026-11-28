@@ -515,9 +515,9 @@ html.flat .open { --e: 1 !important; height: 70vw; }
 <script>
   /* The GHL checkout (Jeremy): members RSVP free, membership is $1,000, the salon is $1,000 more for members.
      Paste the checkout URL(s) below; empty ones fall back to CHECKOUT_URL. Until then the buttons scroll to the RSVP section. */
-  const CHECKOUT_URL = "";    // members' free RSVP (and the fallback for the other two)
-  const MEMBERSHIP_URL = "";  // becoming a member, $1,000
-  const PATRON_URL = "";      // the salon, +$1,000 for members
+  const CHECKOUT_URL = "https://s.sensoriaresearch.org/art-week";    // members' free RSVP (and the fallback for the other two)
+  const MEMBERSHIP_URL = "https://s.sensoriaresearch.org/art-week";  // becoming a member, $1,000
+  const PATRON_URL = "https://s.sensoriaresearch.org/art-week";      // the salon, +$1,000 for members
   document.querySelectorAll("[data-checkout]").forEach(a => {
     const url = (a.hasAttribute("data-patron") && PATRON_URL) || (a.hasAttribute("data-member") && MEMBERSHIP_URL) || CHECKOUT_URL;
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
